@@ -1,41 +1,16 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
+# Backend
+backend/target/
 *.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-# Local environment and secrets
+.idea/
 .env
-.env.*
-!.env.example
-*.pem
-*.key
 
+# App (created by setup-mobile.sh)
+**/node_modules/
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/app/.cxx/
+app/android/local.properties
+app/ios/Pods/
+*.keystore
+!debug.keystore
