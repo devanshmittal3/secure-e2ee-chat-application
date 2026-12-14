@@ -1,0 +1,39 @@
+# All secrets come from environment variables. The defaults are for local development only.
+spring:
+  application:
+    name: securechat
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/securechat}
+    username: ${DATABASE_USERNAME:chatapp}
+    password: ${DATABASE_PASSWORD:chatapp}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: none        # Flyway owns the schema (src/main/resources/db/migration)
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    # Must be at least 32 characters. Generate one with: openssl rand -base64 48
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    access-ttl-minutes: 15
+    refresh-ttl-days: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    org.springframework.security: WARN
