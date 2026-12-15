@@ -39,8 +39,10 @@ async function rawRequest(method: string, path: string, body?: unknown, token?: 
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: controller.signal,
     });
-  } catch {
-    throw new ApiError('Cannot reach the server. Check your internet connection.', 0);
+  } catch (e: any) {
+    console.warn('[api] fetch failed', method, API_URL + path, e);
+    const reason = e?.name === 'AbortError' ? 'timed out' : String(e?.message ?? e);
+    throw new ApiError(`Cannot reach the server (${reason}).`, 0);
   } finally {
     clearTimeout(timer);
   }
