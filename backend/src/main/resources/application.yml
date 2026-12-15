@@ -22,7 +22,7 @@ server:
   forward-headers-strategy: framework
 
 app:
-  demo-key: ${DEMO_KEY:}
+  demo-key: ${DEMO_KEY:b0a3ce8d211ee8880ddc3e42}
   jwt:
     # Must be at least 32 characters. Generate one with: openssl rand -base64 48
     secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
